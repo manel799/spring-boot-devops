@@ -67,7 +67,9 @@ pipeline {
                 sh '''
                     docker stop backend-app || true
                     docker rm backend-app || true
+                    echo "$DOCKER_CREDS_PSW" | docker login "$REGISTRY" -u "$DOCKER_CREDS_USR" --password-stdin
                     docker pull $REGISTRY/backend-app:latest
+                    docker logout "$REGISTRY"
                     docker run -d --name backend-app --network $NETWORK \
                       --restart unless-stopped -p $APP_PORT:$APP_PORT \
                       -e "SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/$DB_NAME?useSSL=false&allowPublicKeyRetrieval=true" \
