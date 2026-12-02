@@ -71,7 +71,7 @@ pipeline {
                     docker pull $REGISTRY/backend-app:latest
                     docker logout "$REGISTRY"
                     docker run -d --name backend-app --network $NETWORK \
-                      --restart unless-stopped -p $APP_PORT:$APP_PORT \
+                      --restart unless-stopped -p $APP_PORT:8080 \
                       -e "SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/$DB_NAME?useSSL=false&allowPublicKeyRetrieval=true" \
                       -e SPRING_DATASOURCE_USERNAME=root \
                       -e SPRING_DATASOURCE_PASSWORD=root \
